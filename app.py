@@ -10,4 +10,4 @@ def home():
 
 @app.get("/health")
 def health():
-    return jsonify(status="up")
+    return jsonify(status="ok")
