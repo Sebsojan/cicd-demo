@@ -89,3 +89,18 @@ jobs:
       - name: Show container logs
         if: always()
         run: docker logs app
+
+
+  deploy:
+    needs: [build, smoke-test]
+    runs-on: self-hosted
+    env:
+      IMAGE: ${{ needs.build.outputs.image }}
+    steps:
+      - name: Update the app in minikube
+        shell: powershell
+        run: kubectl set image deployment/cicd-demo cicd-demo=$env:IMAGE
+
+      - name: Wait for the rollout
+        shell: powershell
+        run: kubectl rollout status deployment/cicd-demo --timeout=120s
