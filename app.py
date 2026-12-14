@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.get("/")
 def home():
-    return jsonify(message="Hello from the CI/CD demo")
+    return jsonify(message="Deployed by my pipeline")
 
 
 @app.get("/health")
